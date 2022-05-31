@@ -1,0 +1,80 @@
+<!-- Layout Test with CSS Grid -->
+<div class="container-fluid mt-3" style="height: 100%; overflow-y: hidden">
+  <section class="test-grid">
+
+    <app-sensor-light
+      *ngFor = "let sensor of sensors"
+      [sensor] = sensor
+      [ngStyle] = "{'background' : sensor.colour}"
+      class = "grid-item item-sensor"
+      >
+    </app-sensor-light>
+
+    <app-robot-status
+      class="grid-item item-robot bg-light"
+      [robot] = robots[0]
+    >Robot 1</app-robot-status>
+    <app-robot-status
+      class="grid-item item-robot bg-light"
+      [robot] = robots[1]
+    >Robot 2</app-robot-status>
+
+    <div class="item-messages shadow">
+      <div class="card" style="width: 100%;">
+        <div class="card-header">
+          <p class="h5">Sensors</p>
+        </div>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item">
+            <i-bs name="check-circle-fill" width="1.5rem" height="1.5rem" class="icon_green mx-2" style="display: inline; vertical-align: middle;">></i-bs>
+            <p class="h6" style="display: inline; vertical-align: middle">01/12/2021 18:20:01 Sensor1 Connected</p>
+          </li>
+          <li class="list-group-item">
+            <i-bs name="check-circle-fill" width="1.5rem" height="1.5rem" class="icon_green mx-2" style="display: inline; vertical-align: middle;">></i-bs>
+            <p class="h6" style="display: inline; vertical-align: middle">01/12/2021 18:20:01 Sensor 2 Connected</p>
+          </li>
+          <li class="list-group-item">
+            <i-bs name="check-circle-fill" width="1.5rem" height="1.5rem" class="icon_green mx-2" style="display: inline; vertical-align: middle;">></i-bs>
+            <p class="h6" style="display: inline; vertical-align: middle">01/12/2021 18:20:01 Sensor 3 Connected</p>
+          </li>
+        </ul>
+
+        <div class="card-header">
+          <p class="h5">Robots</p>
+        </div>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item">
+            <i-bs name="check-circle-fill" width="1.5rem" height="1.5rem" class="icon_green mx-2" style="display: inline; vertical-align: middle;">></i-bs>
+            <p class="h6" style="display: inline; vertical-align: middle">01/12/2021 18:20:01 Robot1 Connected</p>
+          </li>
+          <li class="list-group-item">
+            <i-bs name="check-circle-fill" width="1.5rem" height="1.5rem" class="icon_green mx-2" style="display: inline; vertical-align: middle;">></i-bs>
+            <p class="h6" style="display: inline; vertical-align: middle">01/12/2021 18:20:01 Robot2 Connected</p>
+          </li>
+        </ul>
+
+      </div>
+    </div>
+  </section>
+</div>
+<!-- Layout Test with CSS Grid -->
+
+<!--
+<div class="container my-3">
+  <div class="row">
+    <app-sensor
+      *ngFor = "let sensor of sensors"
+      [sensor] = sensor
+      [ngStyle] = "{'background' : sensor.colour}"
+      class = "col-4 py-3"
+      >
+    </app-sensor>
+  </div>
+</div>
+
+<div class="container my-3">
+  <app-chart
+    [sensors] = sensors
+  ></app-chart>
+</div>
+-->

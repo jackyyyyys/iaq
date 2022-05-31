@@ -1,0 +1,38 @@
+<div class="container">
+
+<!-- foreach sensor in sensors -->
+<div *ngIf="sensor.records" class="container-fluid text-center">
+  <div class="h3">{{ sensor.name }}</div>
+  <div class="row">
+    <div class="col-6">
+      <p><small>{{ sensor.uuid }}</small></p>
+      <button
+      mat-raised-button
+      [ngStyle]="{'background-color': status_colour ? '#90be6d' : '#f28482'}"
+      style="color: white"
+      >
+        {{ status_message }}
+      </button>
+    </div>
+    <!--
+    <app-sensor-record [record] = sensor.records[0]></app-sensor-record>
+    -->
+    <!-- foreach gauge in sensorRecord -->
+    <!-- get from gaugeService.makeGauges()-->
+    <!-- <app-sensor-gauges> -->
+    <div *ngFor="let gauge of gauges" class="col-6">
+        <div class="container-fluid">
+          <ngx-gauge
+          [size]="gsize"
+          (type)="gauge.Type"
+          [value]="gauge.Value"
+          [label]="gauge.Label"
+          [append]="gauge.AppendText">
+          </ngx-gauge>
+        </div>
+      </div>
+    <!-- <app-gauges> -->
+  </div>
+</div>
+  <!-- </app-sensor> -->
+

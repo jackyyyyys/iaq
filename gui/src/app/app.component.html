@@ -1,0 +1,103 @@
+<div *ngIf="!logged_in" class="main">
+
+  <div class="container login_form shadow bg-body p-5" style="width: 50%">
+
+    <img src="assets/hku_logo.jpg" alt="" height="36" class="d-inline-block align-text-center mx-1">
+    <img src="assets/sphku_logo.svg" alt="" height="36" class="d-inline-block align-text-center mx-1">
+    <h1 class="mt-2">Smart Air Monitoring & Disinfection Platform</h1>
+    <p>Please Log in to access the system</p>
+    <form [formGroup]="login_formGroup" (ngSubmit)="login(login_formGroup.value)">
+      <div class="row">
+      <div class="col-md mb-3">
+        <label for="username" class="form-label">Username</label>
+        <input
+          requried
+          class="form-control"
+          id="username"
+          formControlName="username"
+        >
+      </div>
+      <div class="col-md mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input
+          required
+          type="password"
+          class="form-control"
+          id="password"
+          formControlName="password"
+        >
+      </div>
+    </div>
+      <button type="submit" class="btn btn-primary">Log In</button>
+    </form>
+
+    <div *ngIf="incorrect" class="alert alert-danger my-3" role="alert">
+      Input invalid, please try again.
+    </div>
+  </div>
+
+</div>
+
+<div *ngIf="logged_in">
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">
+        <img src="assets/sphku_logo.svg" alt="" height="28" class="d-inline-block align-text-center mx-1">
+        Smart Air Monitoring & Disinfection Platform
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              [ngClass]="{'active': current_page == 'dashboard'}"
+              (click)="navigate('dashboard')"
+              routerLink="/dashboard"
+              >Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              [ngClass]="{'active': current_page == 'labReport'}"
+              (click)="navigate('labReport')"
+              routerLink="/labReport"
+              >Lab Report</a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              [ngClass]="{'active': current_page == 'robots'}"
+              (click)="navigate('robots')"
+              routerLink="/robots"
+              tabindex="-1"
+              >Robots</a>
+          </li>
+        </ul>
+        <span class="navbar-text">
+          <img src="assets/hku_logo.jpg" alt="" height="24" class="d-inline-block align-text-center mx-1">
+          IMSE Department, HKU
+        </span>
+        <!-- <span class="navbar-text">
+          Welcome, {{ correct_username }}
+        </span>
+        <button class="btn btn-sm btn-outline-success mx-3" type="submit" (click)="logout()">Log Out</button> -->
+      </div>
+    </div>
+  </nav>
+  <router-outlet></router-outlet>
+</div>
+
+<!--
+<mat-tab-group animationDuration="200ms" mat-align-tabs="center">
+  <mat-tab label="AirQuality Dashboard">
+    <app-dashboard></app-dashboard>
+  </mat-tab>
+  <mat-tab label="Lab Reports" routerLink="/forms">
+    <app-lab-report></app-lab-report>
+  </mat-tab>
+</mat-tab-group>
+-->

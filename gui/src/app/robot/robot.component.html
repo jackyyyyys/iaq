@@ -1,0 +1,356 @@
+<div class="container-fluid">
+
+  <div class="row" >
+    <div
+      *ngFor="let robot of robots"
+      class="col-xxl bg-light"
+    >
+
+      <!-- Status -->
+      <div id="status" class="m-3">
+        <div class="robot_status_grid">
+
+          <!-- robot_status_item_info -->
+          <div class="robot_status_item p-2 robot_status_item_info">
+            <i-bs name="robot" width="4rem" height="4rem" class="mx-3" style="display: inline; vertical-align: middle;">></i-bs>
+            <p class="h1 display-1" style="display: inline; vertical-align: middle">{{robot.name}}</p>
+            <p class="h6 mx-3">{{robot.id}}</p>
+          </div>
+          <!-- robot_status_item_info -->
+
+          <!-- robot_status_item_battery -->
+          <div class="robot_status_item p-2 robot_status_item_battery">
+            <div class="row">
+              <div class="col">
+                <i-bs name="lightning" width="2rem" height="2rem" class="mx-2" style="display: inline; vertical-align: middle;">></i-bs>
+                <p class="h5" style="display: inline; vertical-align: middle">Dispenser</p>
+                <br>
+                <p class="h1" style="display: inline">{{ robot.d_BattVoltage | number : '1.1-1' }}</p>
+                <p class="h5" style="display: inline"> V</p>
+
+                <br>
+                <i-bs
+                  *ngIf="robot.is_dc_in"
+                  name="plug-fill"
+                  width="3rem" height="3rem"
+                  class="icon_green mx-2"
+                  style="display: inline; vertical-align: middle;"
+                ></i-bs>
+                <i-bs
+                  *ngIf="!robot.is_dc_in"
+                  name="plug-fill"
+                  width="3rem" height="3rem"
+                  class="icon_grey mx-2"
+                  style="display: inline; vertical-align: middle;"
+                ></i-bs>
+                <p class="h6" style="display: inline; vertical-align: middle">Plugged in</p>
+              </div>
+
+              <div class="col">
+                <i-bs name="battery-full" width="2rem" height="2rem" class="mx-2" style="display: inline; vertical-align: middle;">></i-bs>
+                <p class="h5" style="display: inline; vertical-align: middle">Base</p>
+                <br>
+                <p class="h1" style="display: inline">{{ robot.battery_percentage }}</p>
+                <p class="h5" style="display: inline"> %</p>
+
+                <br>
+                <i-bs
+                  *ngIf="robot.is_charging"
+                  name="battery-charging"
+                  width="3rem" height="3rem"
+                  class="icon_green mx-2"
+                  style="display: inline; vertical-align: middle;"
+                ></i-bs>
+                <i-bs
+                  *ngIf="!robot.is_charging"
+                  name="battery-charging"
+                  width="3rem" height="3rem"
+                  class="icon_grey mx-2"
+                  style="display: inline; vertical-align: middle;"
+                ></i-bs>
+                <p class="h6" style="display: inline; vertical-align: middle">Charging</p>
+              </div>
+            </div>
+
+          </div>
+          <!-- robot_status_item_battery -->
+
+          <div class="robot_status_item p-2 robot_status_item_water_level">
+            <p class="h6 mb-2" >Water Level</p>
+            <i-bs
+              *ngIf="robot.D_water_level == 'normal'"
+              name="moisture"
+              width="3rem" height="3rem"
+              class="icon_green mx-2"
+              style="display: inline; vertical-align: middle;"
+            ></i-bs>
+            <i-bs
+              *ngIf="robot.D_water_level == 'low' || robot.D_water_level == 'overflow'"
+              name="moisture"
+              width="3rem" height="3rem"
+              class="icon_yellow mx-2"
+              style="display: inline; vertical-align: middle;"
+            ></i-bs>
+            <div class="d-inline-flex" style="display: inline; vertical-align: middle; overflow-wrap: break-word;">
+              <p class="h3" >{{ robot.D_water_level }}</p>
+            </div>
+          </div>
+
+          <div class="robot_status_item p-2 robot_status_item_temperature">
+            <p class="h6 mb-2">Temperature</p>
+
+            <i-bs
+              *ngIf="robot.board_temperature < temperature.medium"
+              name="thermometer-half"
+              class="icon_blue mx-2"
+              width="3rem" height="3rem"
+              style="display: inline; vertical-align: middle;"
+             ></i-bs>
+            <i-bs
+              *ngIf="robot.board_temperature >= temperature.medium && robot.board_temperature < temperature.high"
+              name="thermometer-half"
+              class="icon_yellow mx-2"
+              width="3rem" height="3rem"
+              style="display: inline; vertical-align: middle;"
+            ></i-bs>
+            <i-bs
+              *ngIf="robot.board_temperature >= temperature.high"
+              name="thermometer-half"
+              class="icon_red mx-2"
+              width="3rem" height="3rem"
+              style="display: inline; vertical-align: middle;"
+            ></i-bs>
+
+            <p class="h1" style="display: inline; vertical-align: middle;">{{ robot.board_temperature }}</p>
+            <p class="h5" style="display: inline; vertical-align: text-bottom">°C</p>
+          </div>
+
+          <div class="robot_status_item p-2 robot_status_item_localization">
+            <p class="h6 mb-2">Localization</p>
+
+            <i-bs
+              *ngIf="robot.is_localization_enabled"
+              name="geo-alt-fill"
+              class="icon_green mx-2"
+              width="3rem" height="3rem"
+              style="display: inline; vertical-align: middle;"
+            ></i-bs>
+            <i-bs
+              *ngIf="!robot.is_localization_enabled"
+              name="geo-alt-fill"
+              class="icon_grey mx-2"
+              width="3rem" height="3rem"
+              style="display: inline; vertical-align: middle;"
+            ></i-bs>
+
+            <p class="h1" style="display: inline; vertical-align: middle;">{{ robot.localization_quality }}</p>
+            <p class="h5" style="display: inline; vertical-align: middle;"> %</p>
+          </div>
+
+          <div class="robot_status_item p-2 robot_status_item_map">
+            <p class="h6 mb-2">Map Building</p>
+
+            <i-bs
+              *ngIf="robot.is_map_building_enabled"
+              name="map-fill"
+              class="icon_green mx-2"
+              width="3rem" height="3rem"
+              style="display: inline; vertical-align: middle;"
+            ></i-bs>
+            <i-bs
+              *ngIf="!robot.is_map_building_enabled"
+              name="map-fill"
+              class="icon_grey mx-2"
+              width="3rem" height="3rem"
+              style="display: inline; vertical-align: middle;"
+            ></i-bs>
+          </div>
+
+        </div>
+        <div class="row mt-2">
+          <div class="col">
+            <p class="small text-muted">
+              LAST UPDATED:
+            </p>
+          </div>
+          <div class="col">
+            <p *ngIf="timestamps[robot_ref(robot.id)][0] != 0" class="small text-muted">
+              Base: {{ timestamps[robot_ref(robot.id)][0] | date:'medium' }}
+            </p>
+          </div>
+          <div class="col">
+            <p *ngIf="timestamps[robot_ref(robot.id)][1] != 0" class="small text-muted">
+              Dispenser: {{ timestamps[robot_ref(robot.id)][1] | date:'medium' }}
+            </p>
+          </div>
+        </div>
+        <!-- grid -->
+      </div>
+      <!-- Status -->
+
+      <!-- Controls -->
+      <div id="controls" class="m-3">
+        <p class="h3">Controls</p>
+        <div class="robot_control_main_grid bg-white p-3">
+
+          <!-- Remote -->
+          <div class="robot_control_main_item">
+            <p class="h6 mb-2"> Movement</p>
+            <div class="robot_control_remote_grid">
+              <div class="robot_control_remote_item_empty"></div>
+              <button
+              class="btn robot_control_remote_item_valid p-2"
+              (click)="move(robot.id, 'up')"
+              >
+                <mat-icon style="transform: scale(2)">keyboard_arrow_up</mat-icon>
+              </button>
+              <div class="robot_control_remote_item_empty"></div>
+              <button
+              class="btn robot_control_remote_item_valid p-2"
+              (click)="move(robot.id, 'left')"
+              >
+                <mat-icon style="transform: scale(2)">keyboard_arrow_left</mat-icon>
+              </button>
+              <button
+              class="btn robot_control_remote_item_valid p-2"
+              (click)="move(robot.id, 'down')"
+              >
+                <mat-icon style="transform: scale(2)">keyboard_arrow_down</mat-icon>
+              </button>
+              <button
+              class="btn robot_control_remote_item_valid p-2"
+              (click)="move(robot.id, 'right')"
+              >
+                <mat-icon style="transform: scale(2)">keyboard_arrow_right</mat-icon>
+              </button>
+            </div>
+          </div>
+          <!-- Remote -->
+
+          <!-- Disinfection -->
+          <div class="robot_control_main_item">
+            <div class="container disinfect">
+              <p class="h6 mb-4"> Disinfection</p>
+              <div
+                class="btn-group"
+                style="width: 100%"
+                >
+                <a
+                  class="btn btn-lg btn-primary"
+                  (click)="change_disinfection_state(robot.id, 0)"
+                  [ngClass]="{'active': active_disinfection[robot_ref(robot.id)] == 0, 'disabled': disinfection_disabled[robot_ref(robot.id)]}"
+                  >Off</a>
+                <a
+                  class="btn btn-lg btn-primary"
+                  (click)="change_disinfection_state(robot.id, 1)"
+                  [ngClass]="{'active': active_disinfection[robot_ref(robot.id)] == 1, 'disabled': disinfection_disabled[robot_ref(robot.id)]}"
+                >Ozone</a>
+                <a
+                  class="btn btn-lg btn-primary"
+                  (click)="change_disinfection_state(robot.id, 2)"
+                  [ngClass]="{'active': active_disinfection[robot_ref(robot.id)] == 2, 'disabled': disinfection_disabled[robot_ref(robot.id)]}"
+                >Air</a>
+              </div>
+              <mat-progress-bar *ngIf="disinfection_disabled[robot_ref(robot.id)]" mode="indeterminate"></mat-progress-bar>
+            </div>
+          </div>
+          <!-- Disinfection -->
+
+        </div>
+      </div>
+      <!-- Controls -->
+
+      <!-- Tasks -->
+      <div id="tasks" class="m-3">
+        <p class="h3">Scheduled Tasks</p>
+        <div class="robot_tasks_list_grid ">
+
+          <div *ngIf="!task_lists[this.robot_ref(robot.id)].task_list.length" class="robot_tasks_list_item">
+            <p class="h6 mx-3" style="display: inline; vertical-align: middle;">no scheduled task</p>
+          </div>
+
+          <!-- Add Task
+          <button
+            *ngIf="!new_task[robot_ref(robot.id)]"
+            type="button"
+            class="btn btn-success my-2"
+            style="float: right;"
+            (click)="addTask(robot.id)"
+            >New Task
+          </button>
+          <div *ngIf="new_task[robot_ref(robot.id)] " class="container robot_tasks_list_item my-1">
+            <mat-icon class="btn m-2" (click)="cancelNew(robot.id)" style="float: right">close</mat-icon>
+            <p class="h6 mx-3" style="display: inline; vertical-align: middle;">New Task</p>
+            <input class="form-control" id="name" [formControl]="task" type="text">
+            <cron-jobs id="cron" [formControl]="task"  [config]="cronConfig"></cron-jobs>
+            <button
+              type="button"
+              class="btn btn-success mx-1"
+              style="float: right"
+              (click)="saveTask()"
+              >Save
+            </button>
+          </div>
+          -->
+
+          <div *ngFor="let task of task_lists[this.robot_ref(robot.id)].task_list, let i = index" class="robot_tasks_list_item">
+            <p class="h6 mx-3" style="display: inline; vertical-align: middle;">Task #{{ i+1 }}</p>
+            <p class="h3 mx-3" style="display: inline; vertical-align: middle;">{{ task.path }}</p>
+            <div *ngIf="selectedTask.id != task.id">
+              <p class="h6 mx-3" style="display: inline; vertical-align: middle;">{{ task.cron_verbal }}</p>
+              <button
+                type="button"
+                class="btn btn-warning mx-1"
+                style="float: right"
+                (click)="editTask(task)"
+                >Edit
+              </button>
+            </div>
+            <div *ngIf="selectedTask.id == task.id">
+              <mat-icon class="btn m-2" (click)="cancelEdit()" style="float: right">close</mat-icon>
+              <p class="h6 mx-3" style="display: inline; vertical-align: middle;">Current interval: {{ task.cron_verbal }}</p>
+              <div class="m-3" style="width: 50%">
+                <label>Set frequency: {{ freq | cron_to_verbal }}</label>
+                <cron-jobs [(ngModel)]="freq" [ngModelOptions]="{standalone: true}" [config]="cronConfig"></cron-jobs>
+              </div>
+              <button
+                type="button"
+                class="btn btn-danger mx-1"
+                style="float: right"
+                (click)="deleteTask()"
+                >Delete
+              </button>
+              <button
+                type="button"
+                class="btn btn-success mx-1"
+                style="float: right"
+                (click)="updateTask()"
+                >Save
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <!-- Tasks -->
+
+      <!-- Destinations
+       <div id="destinations" class="m-3">
+        <p class="h3">Destinations</p>
+        <div class="robot_destinations_grid text-light bg-light">
+          <div
+          *ngFor="let dest of destinations"
+          type="button"
+          class="btn btn-primary robot_destinations_item p-2"
+          >
+            <p class="h5 m-2">{{dest.name}}</p>
+          </div>
+        </div>
+      </div>
+      Destinations -->
+
+    </div> <!-- *ngFor=robots col -->
+  </div> <!-- row -->
+
+
+</div>

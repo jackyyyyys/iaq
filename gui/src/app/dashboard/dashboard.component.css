@@ -1,0 +1,152 @@
+.h1, .h2, .h3, .h4, .h5, .h6{
+  margin-bottom: 0;
+}
+
+.icon_green {
+  color: #06d6a0;
+}
+
+.grid-item {
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  height: 100%;
+  width: 100%;
+
+  justify-content: center;
+  align-items: center;
+
+  transition: all 500ms;
+}
+
+
+.item-unfilled {
+  background: #757575;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+}
+
+.grid-item:hover {
+  box-shadow: rgba(2, 8, 20, 0.1) 0px 0.35em 1.175em, rgba(2, 8, 20, 0.08) 0px 0.175em 0.5em;
+  transform: translateY(-1px) scale(1.05);
+}
+
+@media screen and (max-width: 600px) {
+  .test-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+    grid-auto-rows: 240px;
+  }
+
+  .item-sensor {
+    grid-row: auto;
+  }
+
+  .item-robot {
+    grid-column: auto;
+  }
+
+  .item-messages {
+    grid-column: auto;
+
+  }
+}
+
+@media screen and (min-width: 600px) {
+  .test-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: 240px;
+  }
+
+  .item-sensor {
+    grid-row: span 2 / auto;
+    grid-column: span 2;
+  }
+
+  .item-robot {
+    grid-column: auto;
+  }
+
+  .item-messages {
+    grid-column: span 6 / auto;
+
+  }
+}
+
+@media screen and (min-width: 1000px) {
+  .test-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(5, 1fr);
+    grid-auto-rows: 29vh;
+  }
+
+  .item-sensor {
+    grid-row: span 2 / auto;
+    grid-column: span 1 / auto;
+  }
+
+  .item-robot {
+    grid-column: span 2 / auto;
+  }
+
+  .item-messages {
+    grid-column: span 5 / auto;
+
+  }
+}
+
+/* DashboardComponent's private CSS styles */
+
+
+.sensorRecord-menu {
+  padding: 0;
+  margin: auto;
+  max-width: 1000px;
+
+  /* flexbox */
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-content: flex-start;
+  align-items: flex-start;
+}
+
+a {
+  background-color: #3f525c;
+  border-radius: 2px;
+  padding: 1rem;
+  font-size: 1.2rem;
+  text-decoration: none;
+  display: inline-block;
+  color: #fff;
+  text-align: center;
+  width: 100%;
+  min-width: 70px;
+  margin: .5rem auto;
+  box-sizing: border-box;
+
+  /* flexbox */
+  order: 0;
+  flex: 0 1 auto;
+  align-self: auto;
+}
+
+@media (min-width: 600px) {
+  a {
+    width: 18%;
+    box-sizing: content-box;
+  }
+}
+
+a:hover {
+  background-color: #000;
+}
+
+.reading-block { overflow: visible; }

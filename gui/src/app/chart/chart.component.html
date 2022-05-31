@@ -1,0 +1,85 @@
+<!-- Charts -->
+<div class="row">
+  <!-- Temperture Chart -->
+  <div class="col-6 py-3" style=" background-color: #fff3eb">
+    <div class="container-fluid text-center">
+      <h1 class="display-4">Temperture</h1>
+      <div class="flex">
+        <div class="flex-item">
+          <div style="display: block;">
+          <canvas baseChart width="400" height="400"
+                      [datasets]="temperatureData"
+                      [labels]="lineChartLabels"
+                      [options]="lineChartOptions"
+                      [colors]="lineChartColors"
+                      [legend]="lineChartLegend"
+                      [chartType]="lineChartType"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <!-- Temperture Chart -->
+  <!-- Humidity Chart -->
+  <div class="col-6 py-3" style=" background-color: #f5f3f5">
+    <div class="container-fluid text-center">
+      <h1 class="display-4">Humidity</h1>
+      <div class="flex">
+        <div class="flex-item">
+          <div style="display: block;">
+          <canvas baseChart width="400" height="400"
+                      [datasets]="humidityData"
+                      [labels]="lineChartLabels"
+                      [options]="lineChartOptions"
+                      [colors]="lineChartColors"
+                      [legend]="lineChartLegend"
+                      [chartType]="lineChartType"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Humidity Chart -->
+  <!-- PM2.5 Chart -->
+  <div class="col-6 py-3" style=" background-color: #f5f3f5">
+    <div class="container-fluid text-center">
+      <h1 class="display-4">PM2.5</h1>
+      <div class="flex">
+        <div class="flex-item">
+          <div style="display: block;">
+          <canvas baseChart width="400" height="400"
+                      [datasets]="pm25Data"
+                      [labels]="lineChartLabels"
+                      [options]="lineChartOptions"
+                      [colors]="lineChartColors"
+                      [legend]="lineChartLegend"
+                      [chartType]="lineChartType"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- PM2.5 Chart -->
+  <!-- CO2 Chart -->
+  <div class="col-6 py-3" style=" background-color: #fff3eb">
+    <div class="container-fluid text-center">
+      <h1 class="display-4">CO2</h1>
+      <div class="flex">
+        <div class="flex-item">
+          <div style="display: block;">
+          <canvas baseChart width="400" height="400"
+                      [datasets]="co2Data"
+                      [labels]="lineChartLabels"
+                      [options]="lineChartOptions"
+                      [colors]="lineChartColors"
+                      [legend]="lineChartLegend"
+                      [chartType]="lineChartType"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- CO2 Chart -->
+</div>
+<!-- Charts -->

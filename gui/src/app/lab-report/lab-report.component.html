@@ -1,0 +1,367 @@
+<div class="container-fluid bg-light">
+<div class="container p-3 ">
+<div class="row">
+
+  <!-- List of Reports -->
+  <div class="col shadow p-3 mx-3 bg-body">
+
+    <h1 class="h1 display-3">Lab Reports</h1>
+    <table id="reports" class="table">
+      <thead>
+        <tr>
+          <th scope="col">id</th>
+          <th scope="col">Location</th>
+          <th scope="col">Staff</th>
+          <th scope="col">Name</th>
+          <th scope="col">Airborne Bacteria Count</th>
+          <th scope="col">Report Time</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let report of reports">
+          <th scope="col">{{report.id}}</th>
+          <td>{{ report.location }}</td>
+          <td>{{ report.user }}</td>
+          <td>{{ report.name }}</td>
+          <td>
+          Bacteria: {{report.bacteriaCount}}
+          <mat-divider></mat-divider>
+          Mold: {{report.moldCount}}
+          </td>
+          <td>{{report.reportTime | date:'short'}}</td>
+          <td>
+            <button
+              type="button"
+              class="btn btn-sm btn-warning"
+              [class.selected]="report === selectedReport"
+              (click)="editReport(report)"
+              style="width: 100%"
+            >Edit
+            </button>
+            <button
+              type="button"
+              class="btn btn-sm btn-danger"
+              (click)="deleteReport(report.id)"
+              style="width: 100%"
+            >Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+  <!-- List of Reports -->
+
+  <!-- Report Details - Add/Edit -->
+  <div class="col shadow p-3 mx-3 bg-body">
+
+    <!-- Edit Report -->
+    <div *ngIf="selectedReport">
+
+      <h1 class="h1 display-3">Lab Report Details</h1>
+      <mat-card class="card">
+
+        <mat-card-title-group>
+          <mat-card-title>{{selectedReport.id}} | {{selectedReport.name | uppercase }}</mat-card-title>
+          <mat-card-subtitle>{{ selectedReport.reportTime | date:'medium' }}</mat-card-subtitle>
+          <mat-icon (click)="cancelEdit()">close</mat-icon>
+        </mat-card-title-group>
+
+        <mat-card-content>
+        <form [formGroup]="update_report_formGroup" (ngSubmit)="updateReport(update_report_formGroup.value)">
+          <!-- Report Name -->
+          <div class="row">
+            <div class="col-3">
+              <h1>Report Name:</h1>
+            </div>
+            <div class="col-3">
+              <h3>{{selectedReport.name}}</h3>
+            </div>
+            <div class="col-6">
+              <mat-form-field zstyle="width: 100%" appearance="fill">
+                <mat-label>Report Name</mat-label>
+                <input
+                  matInput requried
+                  id="selected-name"
+                  formControlName="name"
+                >
+              </mat-form-field>
+            </div>
+          </div>
+
+          <!-- Bacteria Count -->
+          <div class="row">
+            <div class="col-3">
+              <h1>Bacteria Count:</h1>
+            </div>
+            <div class="col-3">
+              <h3>{{selectedReport.bacteriaCount}}</h3>
+            </div>
+            <div class="col-6">
+              <mat-form-field style="width: 100%" appearance="fill">
+                <mat-label>Bacteria Count</mat-label>
+                <input
+                  matInput requried number #input
+                  id="bacteriaCount"
+                  formControlName="bacteriaCount"
+                  placeholder="" maxlength="5"
+                >
+                <mat-hint align="end">{{input.value?.length || 0}}/5</mat-hint>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <!-- Mold Count -->
+          <div class="row">
+            <div class="col-3">
+              <h1>Mold Count:</h1>
+            </div>
+            <div class="col-3">
+              <h3>{{selectedReport.moldCount}}</h3>
+            </div>
+            <div class="col-6">
+              <mat-form-field style="width: 100%" appearance="fill">
+                <mat-label>Mold Count</mat-label>
+                <input
+                  matInput requried number #input
+                  id="moldCount"
+                  formControlName="moldCount"
+                  placeholder="" maxlength="5"
+                >
+                <mat-hint align="end">{{input.value?.length || 0}}/5</mat-hint>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <!-- Staff -->
+          <div class="row">
+            <div class="col-3">
+              <h1>Staff:</h1>
+            </div>
+            <div class="col-3">
+              <h1>{{selectedReport.userID}}</h1>
+            </div>
+            <div class="col-6">
+              <mat-form-field style="width: 100%" appearance="fill">
+                <mat-label>Staff</mat-label>
+                <mat-select
+                  id="user"
+                  formControlName="user"
+                >
+                  <mat-option
+                    *ngFor="let user of users"
+                    [value]="user"
+                  >
+                    {{user.username}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <!-- Location -->
+          <div class="row">
+            <div class="col-3">
+              <h1>Location:</h1>
+            </div>
+            <div class="col-3">
+              <h1>{{selectedReport.locationID}}</h1>
+            </div>
+            <div class="col-6">
+              <mat-form-field style="width: 100%" appearance="fill">
+                <mat-label>Location</mat-label>
+                <mat-select
+                  id="location"
+                  formControlName="location"
+                >
+                  <mat-option
+                    *ngFor="let location of locations"
+                    [value]="location"
+                  >
+                    {{location.name}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <!-- Remarks -->
+          <div class="row">
+            <div class="col-3">
+              <h1>Remarks:</h1>
+            </div>
+            <div class="col-3">
+              <h1>{{selectedReport.remarks}}</h1>
+            </div>
+            <div class="col-6">
+              <mat-form-field style="width: 100%" appearance="fill">
+                <mat-label>Remarks</mat-label>
+                <textarea
+                  matInput requried
+                  id="remarks"
+                  formControlName="remarks"
+                ></textarea>
+              </mat-form-field>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-3">
+            </div>
+            <div class="col-3">
+            </div>
+            <div class="col-6">
+              <button type="submit" class="btn btn-warning" style="width: 100%" >Update</button>
+            </div>
+          </div>
+        </form>
+        </mat-card-content>
+
+      </mat-card>
+
+    </div>
+    <!-- Edit Report -->
+
+    <!-- Add Report -->
+    <div *ngIf="!selectedReport">
+      <div id="report" style="width: 90%; margin: auto;">
+
+        <h1 class="display-3">New Lab Report</h1>
+        <div class="submit-form">
+
+          <div *ngIf="!isReportAdded">
+
+            <form [formGroup]="new_report_formGroup" (ngSubmit)="addReport(new_report_formGroup.value)">
+            <div class="row">
+              <!-- Report Name -->
+              <div class="form-group col-6">
+                <mat-form-field style="width: 100%" appearance="fill">
+                  <mat-label>Report Name</mat-label>
+                  <input
+                    matInput requried
+                    id="name"
+                    formControlName="name"
+                  >
+                </mat-form-field>
+              </div>
+
+              <!-- Bateria Count -->
+              <div class="form-group col-6">
+                <mat-form-field style="width: 100%" appearance="fill">
+                  <mat-label>Bacteria Count</mat-label>
+                  <input
+                    matInput requried number #input
+                    id="bacteriaCount"
+                    formControlName="bacteriaCount"
+                    placeholder="" maxlength="5"
+                  >
+                  <mat-hint align="end">{{input.value?.length || 0}}/5</mat-hint>
+                </mat-form-field>
+              </div>
+
+              <!-- Mold Count -->
+              <div class="form-group col-6">
+                <mat-form-field style="width: 100%" appearance="fill">
+                  <mat-label>Mold Count</mat-label>
+                  <input
+                    matInput requried number #input
+                    id="moldCount"
+                    formControlName="moldCount"
+                    placeholder="" maxlength="5"
+                  >
+                  <mat-hint align="end">{{input.value?.length || 0}}/5</mat-hint>
+                </mat-form-field>
+              </div>
+
+              <!-- Staff -->
+              <div class="form-group col-6">
+
+                <mat-form-field style="width: 100%" appearance="fill">
+                  <mat-label>Staff</mat-label>
+                  <mat-select
+                    id="user"
+                    formControlName="user"
+                  >
+                    <mat-option
+                      *ngFor="let user of users"
+                      [value]="user.id"
+                    >
+                      {{user.username}}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <!-- Location -->
+              <div class="form-group col-6">
+                <mat-form-field style="width: 100%" appearance="fill">
+                  <mat-label>Location</mat-label>
+                  <mat-select
+                      id="location"
+                      formControlName="location"
+                  >
+                    <mat-option
+                      *ngFor="let location of locations"
+                      [value]="location.id"
+                    >
+                      {{location.name}}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <!-- Report Time -->
+              <div class="form-group col-6">
+                <mat-form-field style="width: 100%" appearance="fill">
+                  <mat-label>Reports Time</mat-label>
+                  <input
+                    matInput requried type="datetime-local"
+                    id="reportTime"
+                    formControlName="reportTime"
+                  >
+                </mat-form-field>
+              </div>
+            </div>
+
+            <!-- Remarks -->
+            <div class="form-group col">
+              <mat-form-field style="width: 100%" appearance="fill">
+                <mat-label>Remarks</mat-label>
+                <textarea
+                matInput requried
+                id="remarks"
+                formControlName="remarks"
+                ></textarea>
+              </mat-form-field>
+            </div>
+
+            <!-- <input class="ng-hide" id="input-file-id" multiple type="file" />
+            <label for="input-file-id" class="md-button md-raised md-primary">Choose Files</label> -->
+            <div class="form-group col-6">
+              <input #csvInput hidden="true" type="file" onclick="this.value=null" (change)="csvInputChange($event)" accept=".pdf"/>
+              <button class="btn" style="width:100%" mat-flat-button color="primary" (click)="csvInput.click()">Choose File (PDF)</button>
+            </div>
+
+            <button type="submit" class="btn btn-success" style="width: 100%">Create</button>
+          </form>
+          </div>
+
+          <div *ngIf="isReportAdded">
+            <h3>New report added!</h3>
+            <button class="btn btn-success" (click)="newReport()"> + Add More</button>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+    <!-- Add Report -->
+
+  </div>
+  <!-- Report Details - Add/Edit -->
+
+</div>
+</div>
+</div>

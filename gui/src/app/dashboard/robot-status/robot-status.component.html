@@ -1,0 +1,163 @@
+<div style="transform: scale(1)" class="robot_status_grid">
+
+  <!-- robot_status_item_info -->
+  <div class="robot_status_item p-2 robot_status_item_info">
+    <div>
+      <i-bs name="robot" width="4rem" height="4rem" class="mx-3" style="display: inline; vertical-align: middle;">></i-bs>
+      <p class="h1" style="display: inline; vertical-align: middle">{{robot.name}}</p>
+      <br style="height: 100px;">
+      <p class="mx-3">{{robot.id}}</p>
+    </div>
+  </div>
+  <!-- robot_status_item_info -->
+
+  <!-- robot_status_item_battery -->
+  <div class="robot_status_item p-2 robot_status_item_battery">
+    <div class="row">
+      <div class="col">
+        <i-bs name="lightning" width="2rem" height="2rem" class="mx-2" style="display: inline; vertical-align: middle;">></i-bs>
+        <p class="" style="display: inline; vertical-align: middle">Dispenser</p>
+        <br>
+        <p class="h1" style="display: inline">{{ robot.d_BattVoltage | number : '1.1-1' }}</p>
+        <p class="" style="display: inline"> V</p>
+
+        <br>
+        <i-bs
+          *ngIf="robot.is_dc_in"
+          name="plug-fill"
+          width="3rem" height="3rem"
+          class="icon_green mx-2"
+          style="display: inline; vertical-align: middle;"
+        ></i-bs>
+        <i-bs
+          *ngIf="!robot.is_dc_in"
+          name="plug-fill"
+          width="3rem" height="3rem"
+          class="icon_grey mx-2"
+          style="display: inline; vertical-align: middle;"
+        ></i-bs>
+        <p class="" style="display: inline; vertical-align: middle">Plugged in</p>
+      </div>
+
+      <div class="col">
+        <i-bs name="battery-full" width="2rem" height="2rem" class="mx-2" style="display: inline; vertical-align: middle;">></i-bs>
+        <p class="" style="display: inline; vertical-align: middle">Base</p>
+        <br>
+        <p class="h1" style="display: inline">{{ robot.battery_percentage }}</p>
+        <p class="" style="display: inline"> %</p>
+
+        <br>
+        <i-bs
+          *ngIf="robot.is_charging"
+          name="battery-charging"
+          width="3rem" height="3rem"
+          class="icon_green mx-2"
+          style="display: inline; vertical-align: middle;"
+        ></i-bs>
+        <i-bs
+          *ngIf="!robot.is_charging"
+          name="battery-charging"
+          width="3rem" height="3rem"
+          class="icon_grey mx-2"
+          style="display: inline; vertical-align: middle;"
+        ></i-bs>
+        <p class="" style="display: inline; vertical-align: middle">Charging</p>
+      </div>
+    </div>
+
+  </div>
+  <!-- robot_status_item_battery -->
+
+  <div class="robot_status_item p-2 robot_status_item_water_level">
+    <p class=" mb-2" >Water Level</p>
+    <i-bs
+      *ngIf="robot.D_water_level == 'normal'"
+      name="moisture"
+      width="3rem" height="3rem"
+      class="icon_green mx-2"
+      style="display: inline; vertical-align: middle;"
+    ></i-bs>
+    <i-bs
+      *ngIf="robot.D_water_level == 'low' || robot.D_water_level == 'overflow'"
+      name="moisture"
+      width="3rem" height="3rem"
+      class="icon_yellow mx-2"
+      style="display: inline; vertical-align: middle;"
+    ></i-bs>
+    <div class="d-inline-flex" style="display: inline; vertical-align: middle; overflow-wrap: break-word;">
+      <p class="h6" >{{ robot.D_water_level }}</p>
+    </div>
+  </div>
+
+  <div class="robot_status_item p-2 robot_status_item_temperature">
+    <p class=" mb-2">Temperature</p>
+
+    <i-bs
+      *ngIf="robot.board_temperature < temperature.medium"
+      name="thermometer-half"
+      class="icon_blue mx-2"
+      width="3rem" height="3rem"
+      style="display: inline; vertical-align: middle;"
+      ></i-bs>
+    <i-bs
+      *ngIf="robot.board_temperature >= temperature.medium && robot.board_temperature < temperature.high"
+      name="thermometer-half"
+      class="icon_yellow mx-2"
+      width="3rem" height="3rem"
+      style="display: inline; vertical-align: middle;"
+    ></i-bs>
+    <i-bs
+      *ngIf="robot.board_temperature >= temperature.high"
+      name="thermometer-half"
+      class="icon_red mx-2"
+      width="3rem" height="3rem"
+      style="display: inline; vertical-align: middle;"
+    ></i-bs>
+
+    <p class="h1" style="display: inline; vertical-align: middle;">{{ robot.board_temperature }}</p>
+    <p class="" style="display: inline; vertical-align: text-bottom">°C</p>
+  </div>
+
+  <div class="robot_status_item p-2 robot_status_item_localization">
+    <p class=" mb-2">Localization</p>
+
+    <i-bs
+      *ngIf="robot.is_localization_enabled"
+      name="geo-alt-fill"
+      class="icon_green mx-2"
+      width="3rem" height="3rem"
+      style="display: inline; vertical-align: middle;"
+    ></i-bs>
+    <i-bs
+      *ngIf="!robot.is_localization_enabled"
+      name="geo-alt-fill"
+      class="icon_grey mx-2"
+      width="3rem" height="3rem"
+      style="display: inline; vertical-align: middle;"
+    ></i-bs>
+
+    <p class="h1" style="display: inline; vertical-align: middle;">{{ robot.localization_quality }}</p>
+    <p class="" style="display: inline; vertical-align: middle;"> %</p>
+  </div>
+
+  <div class="robot_status_item p-2 robot_status_item_map">
+    <p class=" mb-2">Map Building</p>
+
+    <i-bs
+      *ngIf="robot.is_map_building_enabled"
+      name="map-fill"
+      class="icon_green mx-2"
+      width="3rem" height="3rem"
+      style="display: inline; vertical-align: middle;"
+    ></i-bs>
+    <i-bs
+      *ngIf="!robot.is_map_building_enabled"
+      name="map-fill"
+      class="icon_grey mx-2"
+      width="3rem" height="3rem"
+      style="display: inline; vertical-align: middle;"
+    ></i-bs>
+  </div>
+
+</div>
+<!-- grid -->

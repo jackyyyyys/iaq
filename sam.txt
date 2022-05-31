@@ -1,0 +1,49 @@
+For the Disinfection Robot unit:
+>>--------------------------------------------------------
+At the RPi-Sensing topic
+  MQTT-Topic: "mq/RPi1/Sens"
+These 3 messages is published at approximately every 30s
+  {"RId": 2, "cmd": "WaterLow",     "val": 1}; 1:               has water
+  {"RId": 2, "cmd": "WaterHigh",    "val": 0}; 0:               no water
+  {"RId": 2, "cmd": "BattVoltage",  "val": 20.725385988586076}; reference battery voltage
+  
+where "RId"(RaspberryPi/Robot ID) can be 2,3... according to the value in   
+/home/pi/_py/Pi0Mqtt_config.txt
+
+MQTT WaterLevel Sensor-Message publisher is connected to High/Low water level sensors in a water tank. It publishes message about how full the water tank is.
+  Message:
+  
+  water level range               WaterlvlHigh  WaterlvlLow
+  overflow                            1            1
+  normal                              0            1
+  low                                 0            0
+  !! unexpected hardware failure      1            0  
+
+>>-------------------------------------------------------  -
+
+At the RPi-Control topic
+  MQTT-Topic: "mq/RPi1/Ctrl"
+The user can publish the relay switching message in this sequence:
+                                     ; initially all relays are turned off.
+  {"RId": 2, "cmd": "21", "val": 1}  ; Scene1 : only-Switch-On Relay00 Relay01 Relay02
+  {"RId": 2, "cmd": "20", "val": 0}  ; Switch-Off all relays  
+  {"RId": 2, "cmd": "22", "val": 1}  ; Scene2 : only-Switch-On Relay02 Relay03(48V fan)
+  {"RId": 2, "cmd": "20", "val": 0}  ; Switch-Off all relays  
+   ...
+>>--------------------------------------------------------
+>> Program Workflow:
+When the RaspbianOS complete booting into the Desktop
+> the auto-start system daemon    "pi0svr.service"  
+> runs                            "python3 /home/pi/_py/Pi0Mqtt.py"
+> hat read the RId from           "/home/pi/_py/Pi0Mqtt_config.txt"
+
+
+
+Note:
+1) Local user   may run   pyhon3 Pi0Mqtt_GuiTest.py   to control the relays locally.
+2) when the system service is restarted due to software (crash-recovery), or hardware reboot/power-on,
+all the relays are re-initialized & turned-off.
+>>--------------------------------------------------------
+
+
+
