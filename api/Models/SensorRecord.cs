@@ -41,6 +41,10 @@ namespace AirQuality.Models
         [Range(0, 5000)]
         public int CO2 { get; set; }
 
+        [Display(Name = "Rank")]
+        [Range(0, 5)]
+        public int? Rank { get; set; } = null!;
+
         [Display(Name = "Created Time")]
         public long CreatedTime { get; set; }
     }

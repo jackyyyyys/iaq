@@ -58,6 +58,33 @@ namespace AirQuality.Data
             return false;
         }
 
+        public async Task<bool> AddRank(SensorRecord record)
+        {
+            var recordToUpdate = await _context.SensorRecords
+                                           .FirstOrDefaultAsync(r => r.CreatedTime == record.CreatedTime && r.DeviceID == record.DeviceID);
+            recordToUpdate.Rank = record.Rank;                                           
+            try
+            {
+                _context.SensorRecords.Update(recordToUpdate);
+                await _context.SaveChangesAsync();
+                await this.SaveAllAsync();
+            }
+            catch(DbUpdateConcurrencyException)
+            {
+                Console.WriteLine("error in updating sensor_records");
+                if (!SensorRecordExists(record.CreatedTime))
+                {
+                    return false;
+                }
+                else
+                {
+                    throw;
+                }
+            }
+
+            return true;
+        }
+
         public async Task<List<SensorRecord>> GetSensorRecords(int numOfRecords, string device_id)
         {
             return await _context.SensorRecords
@@ -65,6 +92,11 @@ namespace AirQuality.Data
                 .OrderByDescending(n => n.CreatedTime)
                 .Take(numOfRecords)
                 .ToListAsync();
+        }
+
+        private bool SensorRecordExists(long ts)
+        {
+            return _context.SensorRecords.Any(record => record.CreatedTime == ts);
         }
         
     }

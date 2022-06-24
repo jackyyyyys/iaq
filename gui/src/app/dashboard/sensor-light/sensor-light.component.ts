@@ -15,6 +15,7 @@ export class SensorLightComponent implements OnInit {
 
   @Input() sensor! : Sensor;
   record!: any;
+  rank: number = 0;
   subscription!: Subscription;
   status_colour = false;
   status_message: any = "loading";
@@ -34,8 +35,13 @@ export class SensorLightComponent implements OnInit {
           VOC: update[0].voc,
           PM25: update[0].pM25,
           TIME: update[0].createdTime.toString(),
+          Rank: update[0].rank,
         };
         this.record = temp_record;
+        if (temp_record.Rank)
+        {this.rank = update[0].rank;}
+        else
+        {this.record.Rank = this.rank;}
       },
       error => {
         console.log(error)
@@ -47,6 +53,7 @@ export class SensorLightComponent implements OnInit {
     .subscribe((data: IMqttMessage) => {
         let record = JSON.parse(data.payload.toString());
         this.record! = record;
+        this.record!.Rank = this.rank;
         // console.log("sensor ", this.sensor.id," | record", record);
         // console.log(this.record.TIME);
       },

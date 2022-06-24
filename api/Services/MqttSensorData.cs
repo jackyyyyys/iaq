@@ -9,5 +9,8 @@ namespace AirQuality.Services
         public int PM25 { get; set; }
         public int ALM { get; set; }
         public int TIME { get; set; }
+        public long ts { get; set; }
+        public int rank { get; set; }
+        public string sensor { get; set; }
     }
 }

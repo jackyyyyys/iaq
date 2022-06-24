@@ -3,7 +3,7 @@
 <!-- foreach sensor in sensors -->
 <div *ngIf="sensor.records" class="container-fluid sensor_grid text-center p-3">
 
-  <div class="sensor_item_title p-3">
+  <div class="sensor_item_title pt-3">
 
     <div class="d-flex flex-row justify-content-center align-items-center">
       <div class="p-2"><mat-icon style="transform: scale(2)">rss_feed</mat-icon></div>
@@ -13,8 +13,12 @@
     <div class="justify-content-center align-items-center">
       <p>{{ sensor.uuid }}</p>
     </div>
-  </div>
 
+    <div class="justify-content-center align-items-center">
+      <h2>Rank: {{ record.Rank }}</h2>
+    </div>
+
+  </div>
 
     <div class="sensor_item">
       <p class="small text-muted">Temperature</p>

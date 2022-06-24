@@ -12,5 +12,6 @@ export interface SensorRecord {
   voc:          number;
   cO2:          number;
   createdTime:  string;
+  rank?:        number;
   gauges?:      GaugeData[];
 }

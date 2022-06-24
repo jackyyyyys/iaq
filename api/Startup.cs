@@ -92,7 +92,6 @@ namespace AirQuality
             }
             app.UseStaticFiles();
 
-
             app.UseRouting();
             // UseCore must be after userouting and before authorization
             app.UseCors(MyAllowSpecificOrigins);

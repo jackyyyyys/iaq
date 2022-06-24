@@ -10,6 +10,7 @@ namespace AirQuality.Data
         public Task<List<Location>> GetLocations();
         public Task<List<User>> GetUsers();
         public Task<bool> AddSensorRecord(SensorRecord record);
+        public Task<bool> AddRank(SensorRecord record);
         public Task<List<SensorRecord>> GetSensorRecords(int numOfRecords, string device_id);
     }
 }
