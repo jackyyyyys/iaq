@@ -76,7 +76,6 @@ namespace AirQuality.Controllers
             return CreatedAtAction("GetLabReport", new { id = labReport.ID }, labReport);
         }
 
-
         // DELETE: api/LabReports/5
         [HttpDelete("{id}")]
         public IActionResult DeleteLabReport(int id)

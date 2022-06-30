@@ -4,7 +4,7 @@
 
     <img src="assets/hku_logo.jpg" alt="" height="36" class="d-inline-block align-text-center mx-1">
     <img src="assets/sphku_logo.svg" alt="" height="36" class="d-inline-block align-text-center mx-1">
-    <h1 class="mt-2">Smart Air Monitoring & Disinfection Platform</h1>
+    <p class="h1 mt-2">Smart Air Monitoring & Disinfection Platform</p>
     <p>Please Log in to access the system</p>
     <form [formGroup]="login_formGroup" (ngSubmit)="login(login_formGroup.value)">
       <div class="row">
@@ -44,12 +44,16 @@
     <div class="container-fluid">
       <a class="navbar-brand" href="#">
         <img src="assets/sphku_logo.svg" alt="" height="28" class="d-inline-block align-text-center mx-1">
-        Smart Air Monitoring & Disinfection Platform
       </a>
+      <span class="navbar-text h6 text-center mr-3 my-0">
+        Smart Air Monitoring &
+        <br>
+        Disinfection Platform
+      </span>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
-      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <div class="collapse navbar-collapse ml-2" id="navbarSupportedContent">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
           <li class="nav-item">
             <a

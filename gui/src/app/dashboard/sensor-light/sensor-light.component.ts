@@ -16,7 +16,6 @@ export class SensorLightComponent implements OnInit {
   @Input() sensor! : Sensor;
   record!: any;
   rank: number = 0;
-  subscription!: Subscription;
   status_colour = false;
   status_message: any = "loading";
 
@@ -39,16 +38,16 @@ export class SensorLightComponent implements OnInit {
         };
         this.record = temp_record;
         if (temp_record.Rank)
-        {this.rank = update[0].rank;}
+        this.rank = update[0].rank;
         else
-        {this.record.Rank = this.rank;}
+        this.record.Rank = this.rank;
       },
       error => {
         console.log(error)
       }
     )
 
-    // Subscribe to MQ
+    // Subscribe to MQ for sensor status
     this.sensorService.subscribe_sensor_status(this.sensor.uuid)
     .subscribe((data: IMqttMessage) => {
         let record = JSON.parse(data.payload.toString());
@@ -61,12 +60,13 @@ export class SensorLightComponent implements OnInit {
         console.log(error)
       }
     )
-  }
 
-  ngOnDestroy(): void {
-    if (this.subscription) {
-      this.subscription.unsubscribe();
-    }
+    this.sensorService.subscribe_sensor_rank(this.sensor.uuid)
+    .subscribe((data: IMqttMessage) => {
+      let r = JSON.parse(data.payload.toString());
+      this.record!.Rank = r.rank;
+    })
+
   }
 
   setStatusColour(alarm: boolean) {
@@ -78,9 +78,4 @@ export class SensorLightComponent implements OnInit {
         this.status_message = "ok";
       }
   }
-
-  log(sensor: any) {
-    console.log(this.record.TEM);
-  }
-
 }

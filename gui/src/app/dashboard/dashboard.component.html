@@ -1,5 +1,5 @@
 <!-- Layout Test with CSS Grid -->
-<div class="container-fluid mt-3" style="height: 100%; overflow-y: hidden">
+<div class="container-fluid mt-3" style="height: 100%; overflow-y: auto">
   <section class="test-grid">
 
     <app-sensor-light
@@ -58,23 +58,3 @@
   </section>
 </div>
 <!-- Layout Test with CSS Grid -->
-
-<!--
-<div class="container my-3">
-  <div class="row">
-    <app-sensor
-      *ngFor = "let sensor of sensors"
-      [sensor] = sensor
-      [ngStyle] = "{'background' : sensor.colour}"
-      class = "col-4 py-3"
-      >
-    </app-sensor>
-  </div>
-</div>
-
-<div class="container my-3">
-  <app-chart
-    [sensors] = sensors
-  ></app-chart>
-</div>
--->

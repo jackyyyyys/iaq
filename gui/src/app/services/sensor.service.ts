@@ -35,6 +35,11 @@ export class SensorService {
     .observe(`${env.mq_url.sensor}/${uuid}/data`);
   }
 
+  subscribe_sensor_rank(uuid: string): Observable<IMqttMessage> {
+    return this._mqttService
+    .observe(`${env.mq_url.sensor}/${uuid}/rank`);
+  }
+
   ///////////////////////////////
   // ERROR HANDLING FROM TUTORIAL
   private handleError<T>(operation = 'operation', result?: T) {
