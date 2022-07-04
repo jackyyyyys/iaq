@@ -2,7 +2,7 @@
   display: grid;
   gap: 1rem;
   grid-template-columns: repeat(2, 1fr);
-  grid-auto-rows: 20%;
+  grid-auto-rows: auto;
   min-height: fit-content(2rem);
   /* align-items: center; */
   text-align: center;
