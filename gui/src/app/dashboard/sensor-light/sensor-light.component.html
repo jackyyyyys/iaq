@@ -42,7 +42,9 @@
     </div>
     <div class="sensor_item">
       <p class="small text-muted">Time updated</p>
-      {{ record.TIME *1000 | date:'dd/MM/yyyy, HH:mm:ss'}}
+      {{ record.TIME *1000 | date:'dd/MM/yyyy'}}
+      <br>
+      {{ record.TIME *1000 | date:'HH:mm:ss'}}
     </div>
 
 
